@@ -1,0 +1,218 @@
+@import "tailwindcss";
+
+@theme {
+  --color-secondary-fixed-dim: #cccc52;
+  --color-tertiary-fixed-dim: #ffb68c;
+  --color-primary-container: #e67e22;
+  --color-secondary: #626200;
+  --color-outline: #897365;
+  --color-outline-variant: #dcc1b1;
+  --color-primary-fixed-dim: #ffb783;
+  --color-on-primary: #ffffff;
+  --color-surface-container-highest: #e4e4cc;
+  --color-on-secondary: #ffffff;
+  --color-on-primary-fixed: #301400;
+  --color-on-tertiary-fixed: #321200;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary: #934b19;
+  --color-on-secondary-fixed: #1d1d00;
+  --color-primary-fixed: #ffdcc5;
+  --color-secondary-container: #e6e669;
+  --color-surface-variant: #e4e4cc;
+  --color-on-background: #1b1d0e;
+  --color-inverse-primary: #ffb783;
+  --color-primary: #944a00;
+  --color-inverse-on-surface: #f2f2d9;
+  --color-surface-bright: #fbfbe2;
+  --color-on-error-container: #93000a;
+  --color-surface-dim: #dbdcc3;
+  --color-background: #fbfbe2;
+  --color-tertiary-fixed: #ffdbc9;
+  --color-on-tertiary-container: #542300;
+  --color-surface-container-lowest: #ffffff;
+  --color-on-error: #ffffff;
+  --color-surface-container-high: #eaead1;
+  --color-inverse-surface: #303221;
+  --color-surface-container-low: #f5f5dc;
+  --color-on-primary-fixed-variant: #713700;
+  --color-surface-tint: #944a00;
+  --color-secondary-fixed: #e9e86b;
+  --color-surface: #fbfbe2;
+  --color-on-tertiary-fixed-variant: #753401;
+  --color-error: #ba1a1a;
+  --color-on-secondary-container: #666600;
+  --color-on-surface: #1b1d0e;
+  --color-on-surface-variant: #564337;
+  --color-tertiary-container: #da844d;
+  --color-on-primary-container: #502600;
+  --color-on-secondary-fixed-variant: #494900;
+  --color-surface-container: #efefd7;
+
+  --font-headline: "Plus Jakarta Sans", "sans-serif";
+  --font-body: "Inter", "sans-serif";
+  --font-label: "Inter", "sans-serif";
+
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+
+  /* Global Skeuomorphic Shadow Tokens */
+  --shadow-skeuo-raised: 8px 8px 16px rgba(48, 50, 33, 0.2), 
+                         4px 4px 6px rgba(48, 50, 33, 0.15), 
+                         inset 1px 1px 0px rgba(255, 255, 255, 0.5), 
+                         inset -1px -1px 0px rgba(0, 0, 0, 0.05), 
+                         -2px -2px 10px rgba(255, 255, 255, 0.3);
+  
+  --shadow-skeuo-inset: inset 4px 4px 8px rgba(48, 50, 33, 0.15), 
+                        inset 1px 1px 2px rgba(48, 50, 33, 0.2), 
+                        inset -1px -1px 0px rgba(255, 255, 255, 0.6), 
+                        1px 1px 0px rgba(255, 255, 255, 0.4);
+
+  --shadow-skeuo-pressed: inset 6px 6px 12px rgba(48, 50, 33, 0.25), 
+                          inset -2px -2px 4px rgba(255, 255, 255, 0.5);
+}
+
+@layer base {
+  body {
+    background-color: var(--color-background);
+    color: var(--color-on-surface);
+    font-family: var(--font-body);
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* Material Grain Overlay */
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.04;
+    pointer-events: none;
+    z-index: 9999;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-headline);
+  }
+}
+
+@layer components {
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    display: inline-block;
+    vertical-align: middle;
+  }
+
+  /* Core Skeuomorphic Classes - No @apply inside them to avoid circular or resolution issues */
+  .skeuo-raised {
+    background: var(--color-surface-container-low);
+    box-shadow: var(--shadow-skeuo-raised);
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .skeuo-inset {
+    background: var(--color-surface-container-low);
+    box-shadow: var(--shadow-skeuo-inset);
+  }
+
+  .skeuo-pressed {
+    box-shadow: var(--shadow-skeuo-pressed);
+    transform: scale(0.985);
+    filter: brightness(0.98);
+  }
+
+  .skeuo-card {
+    background: var(--color-surface-container-low);
+    box-shadow: var(--shadow-skeuo-raised);
+    padding: 1.5rem; /* p-6 */
+    border-radius: 2.5rem; /* rounded-[2.5rem] */
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .skeuo-tactile {
+    transition-property: all;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 200ms;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .skeuo-tactile:active {
+    box-shadow: var(--shadow-skeuo-pressed);
+    transform: scale(0.985);
+    filter: brightness(0.98);
+  }
+
+  .skeuo-engraved {
+    background: var(--color-surface-container-low);
+    box-shadow: var(--shadow-skeuo-inset);
+  }
+
+  /* Typography */
+  .skeuo-letterpress {
+    text-shadow: 1px 1px 0px rgba(255, 255, 255, 0.5);
+    color: var(--color-on-surface-variant);
+  }
+
+  .skeuo-embossed {
+    text-shadow: -1px -1px 0px rgba(255, 255, 255, 0.3), 1px 1px 0px rgba(0, 0, 0, 0.1);
+  }
+
+  /* Interactions */
+  .skeuo-raised:hover {
+    transform: translateY(-4px) scale(1.01);
+    box-shadow: 12px 12px 24px rgba(48, 50, 33, 0.25), 
+                6px 6px 10px rgba(48, 50, 33, 0.2), 
+                inset 1px 1px 0px rgba(255, 255, 255, 0.6);
+  }
+
+  /* Physical Button Depth */
+  .btn-skeuo {
+    background: var(--color-surface-container-low);
+    box-shadow: var(--shadow-skeuo-raised);
+    text-align: center;
+    font-weight: 700; /* font-bold */
+    padding-left: 1.5rem; padding-right: 1.5rem; /* px-6 */
+    padding-top: 0.75rem; padding-bottom: 0.75rem; /* py-3 */
+    border-radius: 1rem; /* rounded-2xl */
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-container));
+    color: white;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .btn-skeuo:active {
+    box-shadow: var(--shadow-skeuo-pressed);
+    transform: scale(0.985);
+    filter: brightness(0.98);
+  }
+
+  .btn-skeuo-secondary {
+    background: var(--color-surface-container-high);
+    box-shadow: var(--shadow-skeuo-raised);
+    color: var(--color-on-surface-variant);
+    padding-left: 1.5rem; padding-right: 1.5rem; /* px-6 */
+    padding-top: 0.75rem; padding-bottom: 0.75rem; /* py-3 */
+    border-radius: 1rem; /* rounded-2xl */
+    border-top: 1px solid rgba(255, 255, 255, 0.5);
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .btn-skeuo-secondary:active {
+    box-shadow: var(--shadow-skeuo-pressed);
+    transform: scale(0.985);
+    filter: brightness(0.98);
+  }
+
+  /* Utils */
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
