@@ -16,6 +16,15 @@ const Login = () => {
   const handleLogin = async (e) => {
     e.preventDefault();
     playTap();
+
+    // Hardcoded fallback for demonstration/frontend-only deployment
+    if (email === 'test@noq.com' && password === 'test123') {
+      const mockUser = { id: 999, name: 'Test Guest', email: 'test@noq.com' };
+      localStorage.setItem('user', JSON.stringify(mockUser));
+      navigate('/dashboard');
+      return;
+    }
+
     try {
       const response = await fetch('http://localhost:5000/api/login', {
         method: 'POST',
@@ -30,7 +39,7 @@ const Login = () => {
         setError(data.error || 'Access Denied');
       }
     } catch (err) {
-      setError('System Connection Offline');
+      setError('System Connection Offline. Try test@noq.com / test123');
     }
   };
 
